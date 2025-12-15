@@ -1,9 +1,7 @@
 import time
 from SPARQLWrapper import SPARQLWrapper, JSON, POST
 
-# ==========================================
-# 1. CONFIGURATION
-# ==========================================
+# --- CONFIGURATION ---
 FUSEKI_QUERY_URL  = "http://localhost:3030/perseus/query"
 FUSEKI_UPDATE_URL = "http://localhost:3030/perseus/update"
 
@@ -15,9 +13,7 @@ PREFIXES = """
     PREFIX ex: <http://example.org/data#>
 """
 
-# ==========================================
-# 2. DEFINITIONS
-# ==========================================
+# --- DEFINITIONS ---
 
 # Standard Action (The 'A' in the tuple)
 ACTION_READ = "http://www.w3.org/ns/odrl/2/read"
@@ -54,9 +50,7 @@ test_cases = [
     {"name": "Rogue Eve ", "sub": "http://example.org/data#Terminal_Eve",    "act": ACTION_READ, "obj": "http://example.org/data#Route_Plan_A", "obj_name": "RoutePlan"}
 ]
 
-# ==========================================
-# 3. FUNCTIONS
-# ==========================================
+# --- FUNCTIONS ---
 
 def update_state(port_call, new_state):
     sparql = SPARQLWrapper(FUSEKI_UPDATE_URL)
@@ -124,11 +118,9 @@ def check_access(subject_uri, action_uri, object_uri):
         print(f"Error: {e}")
         return False
 
-# ==========================================
-# 4. MAIN LOOP
-# ==========================================
+# --- MAIN LOOP ---
 if __name__ == "__main__":
-    print(f"\n{'CURRENT STATE':<25} | {'ACTOR':<12} | {'RESOURCE':<10} | ACCESS")
+    print(f"\n{'CURRENT STATE':<25} | {'ACTOR':<10} | {'RESOURCE':<9} | ACCESS")
     print("=" * 65)
 
     for state in states:

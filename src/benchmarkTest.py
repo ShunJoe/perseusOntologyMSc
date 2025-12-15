@@ -12,10 +12,14 @@ PREFIXES = """
     PREFIX ex: <http://example.org/data#>
 """
 
+# --- DEFINITIONS ---
+
 # Define a standard valid request (Pilot John -> Route Plan)
 TEST_SUBJECT = "http://example.org/data#Pilot_John"
 TEST_RESOURCE = "http://example.org/data#Route_Plan_A"
 TEST_ACTION = "http://www.w3.org/ns/odrl/2/read"
+
+# --- FUNCTIONS ---
 
 def run_query():
     sparql = SPARQLWrapper(FUSEKI_QUERY_URL)
@@ -44,6 +48,7 @@ def run_query():
     end_time = time.time()
     return (end_time - start_time) * 1000  # Convert to milliseconds
 
+# --- MAIN LOOP ---
 if __name__ == "__main__":
     print("--- STARTING PERFORMANCE BENCHMARK ---")
     print("Querying Apache Jena Fuseki Localhost...")

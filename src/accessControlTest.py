@@ -4,7 +4,6 @@ from SPARQLWrapper import SPARQLWrapper, JSON, POST
 # --- CONFIGURATION ---
 FUSEKI_QUERY_URL  = "http://localhost:3030/perseus/query"
 FUSEKI_UPDATE_URL = "http://localhost:3030/perseus/update"
-
 PREFIXES = """
     PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
     PREFIX owl: <http://www.w3.org/2002/07/owl#>
@@ -97,7 +96,7 @@ def check_access(subject_uri, action_uri, object_uri):
         ?list rdf:rest*/rdf:first ?r2 .
         ?r2 owl:onProperty odrl:target ; owl:someValuesFrom ?resourceClass .
 
-        # 5c. Match Action (NEW STEP)
+        # 5c. Match Action
         ?list rdf:rest*/rdf:first ?r3 .
         ?r3 owl:onProperty odrl:action ; owl:hasValue <{action_uri}> .
 
@@ -131,9 +130,9 @@ if __name__ == "__main__":
             has_access = check_access(case["sub"], case["act"], case["obj"])
             
             if has_access:
-                status = "GRANTED"
+                status = "+ GRANTED"
             else:
-                status = "DENIED"
+                status = "- DENIED"
             
             print(f"{state:<25} | {case['name']} | {case['obj_name']} | {status}")
         

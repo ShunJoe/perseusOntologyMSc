@@ -8,7 +8,7 @@ PREFIXES = """
     PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
     PREFIX owl: <http://www.w3.org/2002/07/owl#>
     PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
-    PREFIX my: <http://www.semanticweb.org/philipshun/ontologies/2025/10/perseus-ontology#>
+    PREFIX perseus: <http://www.semanticweb.org/philipshun/ontologies/2025/10/perseus-ontology#>
     PREFIX ex: <http://example.org/data#>
 """
 
@@ -28,16 +28,16 @@ def run_query():
     ASK {{
         <{TEST_SUBJECT}> rdf:type ?userClass .
         <{TEST_RESOURCE}> rdf:type ?resourceClass .
-        <{TEST_RESOURCE}> my:concernsPortCall ?portCall .
-        <{TEST_SUBJECT}> my:isAssignedTo ?portCall . 
-        ?portCall my:hasState ?currentState .
+        <{TEST_RESOURCE}> perseus:concernsPortCall ?portCall .
+        <{TEST_SUBJECT}> perseus:isAssignedTo ?portCall . 
+        ?portCall perseus:hasState ?currentState .
         ?perm rdf:type ?permType . 
         ?permType owl:intersectionOf ?list .
         ?list rdf:rest*/rdf:first ?r1 . ?r1 owl:onProperty odrl:assignee ; owl:someValuesFrom ?userClass .
         ?list rdf:rest*/rdf:first ?r2 . ?r2 owl:onProperty odrl:target ; owl:someValuesFrom ?resourceClass .
         ?list rdf:rest*/rdf:first ?r3 . ?r3 owl:onProperty odrl:action ; owl:hasValue <{TEST_ACTION}> .
         ?list rdf:rest*/rdf:first ?r4 . ?r4 owl:onProperty odrl:constraint ; owl:hasValue ?constraint .
-        ?constraint my:requiresState ?requiredState .
+        ?constraint perseus:requiresState ?requiredState .
         FILTER (?currentState = ?requiredState)
     }}
     """
@@ -65,8 +65,6 @@ if __name__ == "__main__":
     latencies = []
     for i in range(iterations):
         latencies.append(run_query())
-        # Optional: slight sleep to simulate real traffic, 
-        # or no sleep to test raw throughput
     
     # 3. Statistics
     avg_latency = statistics.mean(latencies)

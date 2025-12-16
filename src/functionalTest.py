@@ -55,15 +55,18 @@ def check_access(sub, act, obj):
 
 # --- MAIN LOOP ---
 if __name__ == "__main__":
-    print(f"\n{'CURRENT STATE':<25} | {'ACTOR':<10} | {'RESOURCE':<9} | ACCESS")
-    print("=" * 65)
+    print("-" * 36)
+    print(f"| {'ACTOR':<10} | {'RESOURCE':<9} | ACCESS  |")
+    print("-" * 36)
     for state in states:
         update_state(visit_uri, state)
+        print(f"| STATE: {state:<26}|")
+        print("-" * 36)
         for case in test_cases:
             has_access = check_access(case["sub"], case["act"], case["obj"])
             if has_access:
-                status = "+ GRANTED"
+                status = "GRANTED"
             else:
-                status = "- DENIED"
-            print(f"{state:<25} | {case['name']} | {case['obj_name']} | {status}")
-        print("-" * 65)
+                status = "DENIED"
+            print(f"| {case['name']} | {case['obj_name']} | {status:<7} |")
+        print("-" * 36)

@@ -1,0 +1,57 @@
+------------------------------------
+| ACTOR      | RESOURCE  | ACCESS  |
+------------------------------------
+| STATE: ArrivalPortArea           |
+------------------------------------
+| Pilot John | RoutePlan | DENIED  |
+| Pilot Jane | RoutePlan | DENIED  |
+| Auth Alice | Schedule  | GRANTED |
+| Agent Adam | Schedule  | DENIED  |
+| Term Bob   | Manifest  | DENIED  |
+| Rogue Eve  | RoutePlan | DENIED  |
+------------------------------------
+| STATE: PilotAtBoardingArea       |
+------------------------------------
+| Pilot John | RoutePlan | GRANTED |
+| Pilot Jane | RoutePlan | DENIED  |
+| Auth Alice | Schedule  | DENIED  |
+| Agent Adam | Schedule  | DENIED  |
+| Term Bob   | Manifest  | DENIED  |
+| Rogue Eve  | RoutePlan | DENIED  |
+------------------------------------
+| STATE: BerthingCommenced         |
+------------------------------------
+| Pilot John | RoutePlan | DENIED  |
+| Pilot Jane | RoutePlan | DENIED  |
+| Auth Alice | Schedule  | DENIED  |
+| Agent Adam | Schedule  | DENIED  |
+| Term Bob   | Manifest  | DENIED  |
+| Rogue Eve  | RoutePlan | DENIED  |
+------------------------------------
+| STATE: PortVisit                 |
+------------------------------------
+| Pilot John | RoutePlan | DENIED  |
+| Pilot Jane | RoutePlan | DENIED  |
+| Auth Alice | Schedule  | DENIED  |
+| Agent Adam | Schedule  | GRANTED |
+| Term Bob   | Manifest  | DENIED  |
+| Rogue Eve  | RoutePlan | DENIED  |
+------------------------------------
+| STATE: CargoOperationsCommenced  |
+------------------------------------
+| Pilot John | RoutePlan | DENIED  |
+| Pilot Jane | RoutePlan | DENIED  |
+| Auth Alice | Schedule  | DENIED  |
+| Agent Adam | Schedule  | DENIED  |
+| Term Bob   | Manifest  | GRANTED |
+| Rogue Eve  | RoutePlan | DENIED  |
+------------------------------------
+| STATE: Departure                 |
+------------------------------------
+| Pilot John | RoutePlan | GRANTED |
+| Pilot Jane | RoutePlan | DENIED  |
+| Auth Alice | Schedule  | DENIED  |
+| Agent Adam | Schedule  | DENIED  |
+| Term Bob   | Manifest  | DENIED  |
+| Rogue Eve  | RoutePlan | DENIED  |
+------------------------------------

@@ -7,7 +7,7 @@ PREFIXES = """
     PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
     PREFIX owl: <http://www.w3.org/2002/07/owl#>
     PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
-    PREFIX perseus: <http://www.semanticweb.org/philipshun/ontologies/2025/10/perseus-ontology#>
+    PREFIX perseus: <http://www.semanticweb.org/philipshun/perseus-ontology#>
     PREFIX ex: <http://example.org/data#>
 """
 

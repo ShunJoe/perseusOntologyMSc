@@ -13,9 +13,6 @@ PREFIXES = """
 
 # --- FUNCTIONS ---
 def build_query(subject_uri, action_uri, object_uri):
-    """
-    Validates request tuple <Subject, Action, Object> against the Ontology.
-    """
     return f"""
     {PREFIXES}
     ASK {{

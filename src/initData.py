@@ -1,7 +1,9 @@
 from SPARQLWrapper import SPARQLWrapper, POST
 
+# --- DEFINITIONS ---
 FUSEKI_UPDATE_URL = "http://localhost:3030/perseus/update"
 
+# --- FUNCTIONS ---
 def initialize_data():
     sparql = SPARQLWrapper(FUSEKI_UPDATE_URL)
     sparql.setMethod(POST)
@@ -63,5 +65,6 @@ def initialize_data():
     except Exception as e:
         print(f"Error inserting initialization data: {e}")
 
+# --- MAIN ---
 if __name__ == "__main__":
     initialize_data()

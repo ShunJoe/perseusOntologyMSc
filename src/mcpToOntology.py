@@ -5,7 +5,9 @@ from cryptography.hazmat.backends import default_backend
 from src import config
 from src import perseusCore
 
+# --- FUNCTIONS ---
 def extract_mrn_from_cert(cert_path):
+    """Extracts the Common Name (MRN) from a given X.509 certificate file."""
     with open(cert_path, "rb") as cert_file:
         cert_data = cert_file.read()
     cert = x509.load_pem_x509_certificate(cert_data, default_backend())

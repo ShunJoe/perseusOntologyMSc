@@ -11,6 +11,7 @@ update_client.setMethod(POST)
 
 # --- FUNCTIONS ---
 def build_query(subject_uri, action_uri, object_uri):
+    """Constructs the Context-Aware Zero-Trust SPARQL query."""
     return f"""
     {config.PREFIXES}
     ASK {{

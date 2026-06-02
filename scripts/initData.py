@@ -1,3 +1,4 @@
+# scripts/initData.py
 from SPARQLWrapper import SPARQLWrapper, POST
 
 # --- DEFINITIONS ---

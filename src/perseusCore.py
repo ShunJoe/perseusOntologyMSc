@@ -1,20 +1,18 @@
-from SPARQLWrapper import SPARQLWrapper
+# src/perseusCore.py
+from SPARQLWrapper import SPARQLWrapper, JSON, POST
+from src import config
 
-# --- CONFIGURATION ---
-FUSEKI_QUERY_URL  = "http://localhost:3030/perseus/query"
-FUSEKI_UPDATE_URL = "http://localhost:3030/perseus/update"
-PREFIXES = """
-    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-    PREFIX owl: <http://www.w3.org/2002/07/owl#>
-    PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
-    PREFIX perseus: <http://www.semanticweb.org/philipshun/perseus-ontology#>
-    PREFIX ex: <http://example.org/data#>
-"""
+# --- SINGLETON DATABASE CLIENTS ---
+query_client = SPARQLWrapper(config.FUSEKI_QUERY_URL)
+query_client.setReturnFormat(JSON)
+
+update_client = SPARQLWrapper(config.FUSEKI_UPDATE_URL)
+update_client.setMethod(POST)
 
 # --- FUNCTIONS ---
 def build_query(subject_uri, action_uri, object_uri):
     return f"""
-    {PREFIXES}
+    {config.PREFIXES}
     ASK {{
         # --- 1. TYPE RESOLUTION ---
         <{subject_uri}> rdf:type ?userClass .
@@ -54,3 +52,8 @@ def build_query(subject_uri, action_uri, object_uri):
         FILTER (?currentState = ?requiredState)
     }}
     """
+
+def execute_ask_query(query_string):
+    """Executes the ASK query using the singleton client."""
+    query_client.setQuery(query_string)
+    return query_client.query().convert().get("boolean", False)

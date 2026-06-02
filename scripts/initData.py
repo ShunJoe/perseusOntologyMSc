@@ -6,6 +6,7 @@ FUSEKI_UPDATE_URL = "http://localhost:3030/perseus/update"
 
 # --- FUNCTIONS ---
 def initialize_data():
+    """Injects the base A-Box context and actors into the Fuseki triplestore."""
     sparql = SPARQLWrapper(FUSEKI_UPDATE_URL)
     sparql.setMethod(POST)
     
@@ -24,33 +25,25 @@ def initialize_data():
         ex:Visit_456 rdf:type perseus:PortCall . 
 
         # --- ACTORS ---
-        
-        # Pilot John (123)
         ex:Pilot_John rdf:type perseus:Pilot ;
                         perseus:isAssignedTo ex:Visit_123 .
 
-        # Pilot Jane (456)
-        # She is a valid, active pilot, just not for this ship.
         ex:Pilot_Jane rdf:type perseus:Pilot ;
                         perseus:isAssignedTo ex:Visit_456 .
 
-        # Authority Alice (123)
         ex:Authority_Alice rdf:type perseus:PortAuthority ;
                             perseus:isAssignedTo ex:Visit_123 .
 
-        # Agent Adam (123)
         ex:Agent_Adam rdf:type perseus:ShipAgent ;
                         perseus:isAssignedTo ex:Visit_123 .
 
-        # Terminal Bob (123)
         ex:Terminal_Bob rdf:type perseus:TerminalOperator ;
                         perseus:isAssignedTo ex:Visit_123 .
 
-        # Rogue Eve (123)
         ex:Terminal_Eve rdf:type perseus:TerminalOperator ;
                         perseus:isAssignedTo ex:Visit_123 .
 
-        # --- RESOURCES (All belong to Visit 123) ---
+        # --- RESOURCES ---
         ex:Route_Plan_A rdf:type perseus:VesselRoutePlan ; perseus:concernsPortCall ex:Visit_123 .
         ex:Schedule_C   rdf:type perseus:BerthSchedule ;   perseus:concernsPortCall ex:Visit_123 .
         ex:Manifest_B   rdf:type perseus:CargoManifest ;   perseus:concernsPortCall ex:Visit_123 .
@@ -66,6 +59,6 @@ def initialize_data():
     except Exception as e:
         print(f"Error inserting initialization data: {e}")
 
-# --- MAIN ---
+# --- MAIN EXECUTION ---
 if __name__ == "__main__":
     initialize_data()

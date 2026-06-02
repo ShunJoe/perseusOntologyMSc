@@ -1,6 +1,6 @@
 # src/config.py
 
-# # --- DATABASE URLS ---
+# --- DATABASE URLS ---
 FUSEKI_QUERY_URL = "http://localhost:3030/perseus/query"
 FUSEKI_UPDATE_URL = "http://localhost:3030/perseus/update"
 
@@ -18,8 +18,8 @@ PREFIXES = """
 IDENTITY_MAPPER = {
     "pilotjohn": "http://example.org/data#Pilot_John",
     "pilotjane": "http://example.org/data#Pilot_Jane",
-    "terminaleve": "http://example.org/data#Terminal_Eve",
+    "rogueeve": "http://example.org/data#Terminal_Eve",
     "terminalbob": "http://example.org/data#Terminal_Bob",
-    "authalice": "http://example.org/data#Authority_Alice",
+    "authorityalice": "http://example.org/data#Authority_Alice",
     "agentadam": "http://example.org/data#Agent_Adam"
 }

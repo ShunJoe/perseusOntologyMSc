@@ -4,9 +4,9 @@ from src import config
 
 # --- DEFINITIONS ---
 ACTION_READ = "http://www.w3.org/ns/odrl/2/read"
-visit_uri = "http://example.org/data#Visit_123"
+VISIT_URI = "http://example.org/data#Visit_123"
 
-states = [
+STATES = [
     "ArrivalPortArea",
     "PilotAtBoardingArea",
     "BerthingCommenced",
@@ -17,6 +17,7 @@ states = [
 
 # --- FUNCTIONS ---
 def update_state(port_call, new_state):
+    """Deletes the old operational state of a port call and asserts a new one."""
     sparql = SPARQLWrapper(config.FUSEKI_UPDATE_URL)
     sparql.setMethod(POST)
     query = f"""
@@ -28,8 +29,8 @@ def update_state(port_call, new_state):
     sparql.setQuery(query)
     sparql.query()
 
-# --- MAIN LOOP ---
+# --- MAIN EXECUTION ---
 if __name__ == "__main__":
     state = input("Enter new state: ")
-    update_state(visit_uri, state)
+    update_state(VISIT_URI, state)
     print(f"| State is now: {state:<26}|")

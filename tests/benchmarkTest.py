@@ -10,6 +10,7 @@ TEST_ACTION = "http://www.w3.org/ns/odrl/2/read"
 
 # --- FUNCTIONS ---
 def time_query():
+    """Constructs and executes a single query, returning the elapsed execution latency."""
     query_string = perseusCore.build_query(TEST_SUBJECT, TEST_ACTION, TEST_RESOURCE)
     
     start_time = time.perf_counter()
@@ -18,7 +19,7 @@ def time_query():
     
     return (end_time - start_time) * 1000  # Convert to milliseconds
 
-# --- MAIN LOOP ---
+# --- MAIN EXECUTION ---
 if __name__ == "__main__":
     print("--- STARTING PERFORMANCE BENCHMARK ---")
     

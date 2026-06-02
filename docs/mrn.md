@@ -1,4 +1,4 @@
-### MCP Devices
+# MCP Devices
 
 - pilotJohn: urn:mrn:mcp:entity:mcc:ku:pilotjohn
 - pilotJane: urn:mrn:mcp:entity:mcc:ku:pilotjane

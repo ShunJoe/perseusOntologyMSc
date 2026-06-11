@@ -9,23 +9,24 @@ The repository has been structured into Python modules:
 ```text
 perseusOntologyMSc/
 │
-├── certificates/           # X.509 mTLS certificates for test actors
-├── docs/                   # Reference documentation (e.g., mrn.md)
-├── ontology/               # Core RDF/XML ontology files (T-Box)
+├── certificates/               # X.509 mTLS certificates for test actors
+├── docs/                       # Reference documentation (e.g., mrn.md)
+├── ontology/                   # Core RDF/XML ontology files (T-Box)
 │
 ├── scripts/
-│   └── initData.py         # Database initialization (A-Box instances)
+│   └── initData.py             # Database initialization (A-Box instances)
 │
-├── src/                    # Core Application Logic
-│   ├── config.py           # Centralized configuration and URLs
-│   ├── perseusCore.py      # Optimized SPARQL singleton and query builder
-│   └── mcpToOntology.py    # Zero-Trust Cryptographic Gateway API
+├── src/                        # Core Application Logic
+│   ├── config.py               # Centralized configuration and URLs
+│   ├── perseusCore.py          # Optimized SPARQL singleton and query builder
+│   └── mcpToOntology.py        # Zero-Trust Cryptographic Gateway API
 │
-└── tests/                  # Execution & Verification Suites
-    ├── benchmarkTest.py    # Latency performance testing
-    ├── changeState.py      # Manual context/state injection
-    ├── functionalTest.py   # Baseline access matrix simulation
-    └── zeroTrustTest.py    # End-to-end mTLS certificate verification
+└── tests/                      # Execution & Verification Suites
+    ├── benchmarkLegacyTest.py  # Core Engine Benchmark
+    ├── benchmarkPipelineTest.py# Full Zero-Trust Pipeline Benchmark
+    ├── changeState.py          # Manual context/state injection
+    ├── functionalTest.py       # Baseline access matrix simulation
+    └── zeroTrustTest.py        # End-to-end mTLS certificate verification
 ```
 
 ## Prerequisites
@@ -66,25 +67,14 @@ Before running the system make sure you have the following installed:
 
 ## Setting up the Python Client
 
-1. Ensure your directy looks like this:
+Install dependencies
 
-    ```plaintext
-    /perseus-access-control
-    - perseusCore.py       # Central logic & SPARQL query generator
-    - initData.py          # Script to populate the A-Box (Test Data)
-    - functionalTest.py    # Full lifecycle simulation (The "Access Matrix")
-    - benchmarkTest.py     # Performance measurement tool
-    - README.md
-    ```
+1. Open your terminal in the root `perseusOntologyMSc/` directory.
+2. Install the required dependencies:
 
-2. Install dependencies
-
-    1. Open your terminal in the root `perseusOntologyMSc/` directory.
-    2. Install the required dependencies:
-
-    ```bash
-    pip install SPARQLWrapper cryptography
-    ```
+```bash
+pip install SPARQLWrapper cryptography
+```
 
 ## Initialise the Knowledge Graph
 
@@ -128,15 +118,26 @@ Tests the end-to-end architecture by passing physical X.509 certificates through
 python -m tests.zeroTrustTest
 ```
 
+Expected Behaviour:
+    - `GRANTED`: Actor has a valid certificate AND contextually relevant ODRL permissions for the current state.
+    - `DENIED`: Actor has a valid certificate, but lacks operational relevance (e.g., wrong port call state or lateral movement attempt). Blocked at the application layer.
+    - `403_REJECT`: Actor presents a forged or tampered certificate. Blocked immediately at the network edge (0.00 ms engine latency).
+
 ### 3. The Performance Benchmark
 
-Measures the latency of the optimized SPARQL reasoning engine over 10,000 iterations.
+To prove the success of the architectural redesign (specifically the Singleton connection pooling), two benchmarks are provided.
 
 ```bash
-python -m tests.benchmarkTest
+python -m tests.benchmarkLegacyTest
 ```
 
-Expected Output: The script will perform a warm-up phase and then output the average, minimum, and maximum latency in milliseconds (e.g., Average Latency: 5.73 ms).
+Measures the raw execution speed of the unauthenticated SPARQL reasoning engine.
+
+```bash
+python -m tests.benchmarkPipelineTest
+```
+
+Measures the end-to-end latency, including disk I/O, X.509 parsing, string extraction, dictionary mapping, and SPARQL reasoning.
 
 ### 4. Manual Context Injection
 

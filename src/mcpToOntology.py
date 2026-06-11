@@ -34,10 +34,10 @@ def execute_zero_trust_request(cert_path, action_uri, resource_uri):
     if safe_identity in config.IDENTITY_MAPPER:
         subject_uri = config.IDENTITY_MAPPER[safe_identity]
     else:
-        print(f"Access Denied: Unrecognized MCP Identity <{identity}>")
+        # print(f"ACCESS DENIED: Unrecognized MCP Identity <{identity}>")
         return False, 0.0
         
-    # Build and execute using our optimized core
+    # Build and execute using optimized core
     query_string = perseusCore.build_query(subject_uri, action_uri, resource_uri)
     
     start_time = time.time()
@@ -47,8 +47,8 @@ def execute_zero_trust_request(cert_path, action_uri, resource_uri):
     latency = (end_time - start_time) * 1000
     
     if is_granted:
-        print(f"ACCESS GRANTED (Latency: {latency:.2f} ms)")
+        # print(f"ACCESS GRANTED (Latency: {latency:.2f} ms)")
         return True, latency
     else:
-        print(f"ACCESS DENIED (Latency: {latency:.2f} ms)")
+        # print(f"ACCESS DENIED (Latency: {latency:.2f} ms)")
         return False, latency

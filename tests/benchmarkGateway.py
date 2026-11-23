@@ -11,7 +11,7 @@ TEST_ACTION = "http://www.w3.org/ns/odrl/2/read"
 VISIT_URI = "http://example.org/data#Visit_123"
 
 # --- FUNCTIONS ---
-def time_query():
+def time_pipeline():
     """Executes the full Zero-Trust pipeline, returning the elapsed execution latency."""
     start_time = time.perf_counter()
     execute_zero_trust_request(TEST_SUBJECT_CERT, TEST_ACTION, TEST_RESOURCE)
@@ -23,18 +23,18 @@ def time_query():
 if __name__ == "__main__":
     stateChanger.update_state(VISIT_URI, "PilotAtBoardingArea")
 
-    print("--- STARTING ZERO-TRUST PERFORMANCE BENCHMARK ---")
+    print("--- STARTING ZERO-TRUST GATEWAY BENCHMARK ---")
     
-    print("Warming up JIT and Caches (10 runs)...")
+    print("Warming up JIT and Caches (500 runs)...")
     for _ in range(500):
-        time_query()
+        time_pipeline()
         
     iterations = 10000
     print(f"Executing {iterations} measurement runs...")
     
     latencies = []
     for i in range(iterations):
-        latencies.append(time_query())
+        latencies.append(time_pipeline())
     
     avg_latency = statistics.mean(latencies)
     min_latency = min(latencies)

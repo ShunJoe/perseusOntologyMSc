@@ -24,9 +24,9 @@ def time_query():
 if __name__ == "__main__":
     stateChanger.update_state(VISIT_URI, "PilotAtBoardingArea")
     
-    print("--- STARTING PERFORMANCE BENCHMARK ---")
+    print("--- STARTING ONTOLOGY QUERY BENCHMARK ---")
     
-    print("Warming up JIT and Caches (10 runs)...")
+    print("Warming up JIT and Caches (500 runs)...")
     for _ in range(500):
         time_query()
         

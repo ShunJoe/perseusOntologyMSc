@@ -2,7 +2,7 @@
 from SPARQLWrapper import SPARQLWrapper, JSON, POST
 from src import config
 
-# --- SINGLETON DATABASE CLIENTS ---
+# --- INITIALISATION ---
 query_client = SPARQLWrapper(config.FUSEKI_QUERY_URL)
 query_client.setReturnFormat(JSON)
 
@@ -55,6 +55,6 @@ def build_query(subject_uri, action_uri, object_uri):
     """
 
 def execute_ask_query(query_string):
-    """Executes the ASK query using the singleton client."""
+    """Executes the ASK query against Fuseki using the singleton client."""
     query_client.setQuery(query_string)
     return query_client.query().convert().get("boolean", False)

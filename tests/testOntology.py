@@ -1,4 +1,4 @@
-# tests/functionalTest.py
+# tests/testOntology.py
 from src import perseusCore
 import tests.changeState as stateChanger
 
@@ -36,15 +36,15 @@ def check_access(sub, act, obj):
 
 # --- MAIN EXECUTION ---
 if __name__ == "__main__":
-    print("-" * 36)
-    print(f"| {'ACTOR':<10} | {'RESOURCE':<9} | ACCESS  |")
-    print("-" * 36)
+    print("-" * 39)
+    print(f"| {'ACTOR':<10} | {'RESOURCE':<9} | {'ACCESS':<10} |")
+    print("-" * 39)
     for state in STATES:
         stateChanger.update_state(VISIT_URI, state)
-        print(f"| STATE: {state:<26}|")
-        print("-" * 36)
+        print(f"| STATE: {state:<29}|")
+        print("-" * 39)
         for case in TEST_CASES:
             has_access = check_access(case["sub"], case["act"], case["obj"])
             status = "GRANTED" if has_access else "DENIED"
-            print(f"| {case['name']} | {case['obj_name']} | {status:<7} |")
-        print("-" * 36)
+            print(f"| {case['name']:<10} | {case['obj_name']:<9} | {status:<10} |")
+        print("-" * 39)

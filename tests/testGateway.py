@@ -1,5 +1,4 @@
-# tests/zeroTrustTest.py
-from src import config
+# tests/testGateway.py
 from src.mcpToOntology import execute_zero_trust_request
 import tests.changeState as stateChanger
 
@@ -72,35 +71,42 @@ TEST_CASES = [
         "act": ACTION_READ, 
         "obj": "http://example.org/data#Route_Plan_A", 
         "obj_name": "RoutePlan"
+    },
+    {
+        "name": "NoCer John",
+        "cert": "certificates/missing/missing_cert.pem",
+        "act": ACTION_READ,
+        "obj": "http://example.org/data#Route_Plan_A",
+        "obj_name": "RoutePlan"
     }
 ]
 
 # --- MAIN EXECUTION ---
 if __name__ == "__main__":
-    print("-" * 44)
-    print(f"| {'ACTOR':<12} | {'RESOURCE':<12} | {'DECISION':<10} |")
-    print("-" * 44)
-    
+    print("-" * 39)
+    print(f"| {'ACTOR':<10} | {'RESOURCE':<9} | {'DECISION':<10} |")
+    print("-" * 39)
+
     for state in STATES:
         stateChanger.update_state(VISIT_URI, state)
         
-        print(f"| STATE: {state:<34}|")
-        print("-" * 44)
+        print(f"| STATE: {state:<29}|")
+        print("-" * 39)
         
         for case in TEST_CASES:
             try:
-                is_granted, latency = execute_zero_trust_request(
+                is_granted = execute_zero_trust_request(
                     case["cert"], 
                     case["act"], 
                     case["obj"]
                 )
                 
                 status = "GRANTED" if is_granted else "DENIED"
-                print(f"| {case['name']:<12} | {case['obj_name']:<12} | {status:<10} |")
+                print(f"| {case['name']:<10} | {case['obj_name']:<9} | {status:<10} |")
                 
             except FileNotFoundError:
-                print(f"| {case['name']:<12} | {case['obj_name']:<12} | {'NO_CERT':<10} |")
+                print(f"| {case['name']:<10} | {case['obj_name']:<9} | {'NO_CERT':<10} |")
             except Exception as e:
-                print(f"| {case['name']:<12} | {case['obj_name']:<12} | {'403_REJECT':<10} |")
+                print(f"| {case['name']:<10} | {case['obj_name']:<9} | {'403_REJECT':<10} |")
                 
-        print("-" * 44)
+        print("-" * 39)

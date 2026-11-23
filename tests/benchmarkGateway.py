@@ -1,4 +1,4 @@
-# tests/benchmarkPipelineTest.py
+# tests/benchmarkGatewayTest.py
 import time
 import statistics
 from src.mcpToOntology import execute_zero_trust_request
@@ -11,27 +11,30 @@ TEST_ACTION = "http://www.w3.org/ns/odrl/2/read"
 VISIT_URI = "http://example.org/data#Visit_123"
 
 # --- FUNCTIONS ---
-def time_pipeline():
+def time_query():
     """Executes the full Zero-Trust pipeline, returning the elapsed execution latency."""
-    _, latency = execute_zero_trust_request(TEST_SUBJECT_CERT, TEST_ACTION, TEST_RESOURCE)
-    return latency
+    start_time = time.perf_counter()
+    execute_zero_trust_request(TEST_SUBJECT_CERT, TEST_ACTION, TEST_RESOURCE)
+    end_time = time.perf_counter()
+
+    return (end_time - start_time) * 1000
 
 # --- MAIN EXECUTION ---
 if __name__ == "__main__":
     stateChanger.update_state(VISIT_URI, "PilotAtBoardingArea")
-    
+
     print("--- STARTING ZERO-TRUST PERFORMANCE BENCHMARK ---")
     
     print("Warming up JIT and Caches (10 runs)...")
-    for _ in range(10):
-        time_pipeline()
+    for _ in range(500):
+        time_query()
         
     iterations = 10000
     print(f"Executing {iterations} measurement runs...")
     
     latencies = []
     for i in range(iterations):
-        latencies.append(time_pipeline())
+        latencies.append(time_query())
     
     avg_latency = statistics.mean(latencies)
     min_latency = min(latencies)

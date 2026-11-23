@@ -23,3 +23,6 @@ IDENTITY_MAPPER = {
     "authorityalice": "http://example.org/data#Authority_Alice",
     "agentadam": "http://example.org/data#Agent_Adam"
 }
+
+# --- CRYPTOGRAPHIC CONFIGURATION ---
+TRUSTED_CA_CERT_PATH = "certificates/Certificate_MIR.pem"

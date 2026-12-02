@@ -18,7 +18,6 @@ def execute_zero_trust_request(cert_path, action_uri, resource_uri):
     else:
         return False
         
-    # Build and execute the SPARQL query
     query_string = perseusCore.build_query(subject_uri, action_uri, resource_uri)
     is_granted = perseusCore.execute_ask_query(query_string)
         

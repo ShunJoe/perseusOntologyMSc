@@ -25,16 +25,17 @@ PCM_Annex_D_Feature_Catalogue/
 schemas_examples/
 
 # Private keys, keystores & credentials
-*PrivateKey.pem
-*private_key.pem
+Keystore_*.p12
+KeystorePassword_*.txt
+PrivateKey_*.pem
 *.p12
 *.P12
 *.pfx
 *.PFX
-*KeystorePassword.txt
-*password*.txt
 
 # Local tooling & archive
 Protege-5.6.7/
 apache-jena-fuseki-5.6.0/
 archive/
+certificates/fakeCert.py
+certificates/tampCert.py

@@ -28,6 +28,7 @@ schemas_examples/
 Keystore_*.p12
 KeystorePassword_*.txt
 PrivateKey_*.pem
+PublicKey_*.pem
 *.p12
 *.P12
 *.pfx

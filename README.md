@@ -1,6 +1,6 @@
 # PERSEUS Ontology & Zero-Trust Gateway
 
-This repository contains the implementation of a Context-Aware Data-Permission Ontology designed for the PERSEUS Maritime Connectivity Platform.
+This repository implements a Context-Aware Data-Permission Ontology for the PERSEUS Maritime Connectivity Platform.
 
 ## Project Architecture
 
@@ -9,29 +9,32 @@ The repository has been structured into Python modules:
 ```text
 perseusOntologyMSc/
 │
-├── certificates/               # X.509 mTLS certificates for test actors
+├── certificates/               # X.509 mTLS certificates and trusted MIR CA cert
 ├── docs/                       # Reference documentation (e.g., mrn.md)
 ├── ontology/                   # Core RDF/XML ontology files (T-Box)
 │
 ├── scripts/
-│   └── initData.py             # Database initialization (A-Box instances)
+│   └── initData.py             # Database initialisation (A-Box instances)
 │
 ├── src/                        # Core Application Logic
-│   ├── config.py               # Centralized configuration and URLs
-│   ├── perseusCore.py          # Optimized SPARQL singleton and query builder
-│   └── mcpToOntology.py        # Zero-Trust Cryptographic Gateway API
+│   ├── config.py               # Centralised configuration, URLs, CA path, and MRN mapping
+│   ├── mcpToOntology.py        # Zero-Trust Gateway orcestrator and MRN-to-URI mapping
+│   ├── pkiVerifier.py          # X.509 signature validation and MRN extraction
+│   └── perseusCore.py          # Singleton Fueski client, SPARQL ASK builder, and executor
 │
 └── tests/                      # Execution & Verification Suites
-    ├── benchmarkLegacyTest.py  # Core Engine Benchmark
-    ├── benchmarkPipelineTest.py# Full Zero-Trust Pipeline Benchmark
-    ├── changeState.py          # Manual context/state injection
-    ├── functionalTest.py       # Baseline access matrix simulation
-    └── zeroTrustTest.py        # End-to-end mTLS certificate verification
+    ├── testOntology.py         # Baseline semantic reasoning engine tests
+    ├── testCrypto.py           # Offline X.509 certificate and identity mapping checks
+    ├── testGateway.py          # End-to-end Zero-Trust gateway evaluation
+    ├── benchmarkOntology.py    # Core SPARQL reasoning latency benchmark
+    ├── benchmarkCrypto.py      # PKI verification and mapping latency benchmark
+    ├── benchmarkGateway.py     # End-to-end Zero-Trust pipeline latency benchmark
+    └── changeState.py          # Manual context/state injection
 ```
 
 ## Prerequisites
 
-Before running the system make sure you have the following installed:
+Before running the system, make sure you have the following installed:
 
 1. Java 17 or later
     - Required to run Apache Jena Fuseki.
@@ -48,14 +51,14 @@ Before running the system make sure you have the following installed:
     3. Download the Apache Jena Fuseki distribution `apache-jena-fuseki-5.6.0.zip` or `apache-jena-fuseki-5.6.0.tar.gz`.
     4. Extract the archive to a convenient location on your computer.
 2. Start the Server
-    1. Open you command line.
+    1. Open your command line.
     2. Navigate to the extracted Apache Jena Fuseki directory.
     3. Run the server:
         - Windows: run `./fuseki-server.bat` (or double click `fuseki-server.bat`)
         - Mac/Linus: run `./fuseki-server`.
     4. You should see logs indicating the server has started on port 3030.
     5. Open your web browser and go to: [localhost:3030](localhost:3030).
-3. Create dataset
+3. Create a dataset
     1. In the Fuseki web interface, click the *manage datasets* tab (or the *Manage* button).
     2. Click *add new dataset*.
     3. Dataset Name: Enter `/perseus` (Note: must match src/config.py).
@@ -81,7 +84,7 @@ pip install SPARQLWrapper cryptography
 Before running any tests, you must populate the database with the A-Box (instances of Actors, Port Calls, and Resources).
 
 1. Ensure Fuseki is running
-2. run the initialisation script:
+2. Run the initialisation script:
 
     ```bash
     python -m scripts.initData
@@ -90,8 +93,8 @@ Before running any tests, you must populate the database with the A-Box (instanc
 Expected output:
 
 ```bash
-Connecting to server to insert initialization data...
-Initialization data inserted successfully.
+Connecting to server to insert initialisation data...
+Initialisation data inserted successfully.
 ```
 
 *You only need to run this once. If you restart Fuseki (with persistent TDB2), the data remains. To reset the data, you can delete and recreate the dataset in Fuseki, then run this script again.*
@@ -100,48 +103,65 @@ Initialization data inserted successfully.
 
 *Note: All commands must be executed from the root `perseusOntologyMSc/` directory using the `-m` flag to ensure modules import correctly.*
 
-### 1. The Baseline Functional Simulation
+### 1. Baseline Ontology
 
 Tests the semantic reasoning engine against all actors and states using static URIs.
 
 ```bash
-python -m tests.functionalTest
+python -m tests.testOntology
 ```
 
 Expected Output: You will see a console printout of the Access Matrix, showing GRANTED or DENIED for each actor in every state (ArrivalPortArea, PilotAtBoardingArea, etc.).
 
-### 2. The Zero-Trust Gateway Test (mTLS)
+### 2. Cryptographic and Identity Checks
+
+Validates X.509 certificate signature and validity checks, MRN extraction, and `IDENTITY_MAPPER` without querying Fuseki.
+
+```bash
+python -m tests.testCrypto
+```
+
+Expected Output: You will see a console printout of certificate verification and MRN mapping results across test profiles, showing valid certificates mapped to actor URIS, and invalid/forged/tampered certificates rejected (`403_REJECT`), and missing certificates reported as `NO_CERT` without querying Fuseki.
+
+### 3. End-to-End Zero-Trust Gateway
 
 Tests the end-to-end architecture by passing physical X.509 certificates through the Python gateway to extract the cryptographic identity before semantic evaluation.
 
 ```bash
-python -m tests.zeroTrustTest
+python -m tests.testGateway
 ```
 
 Expected Behaviour:
     - `GRANTED`: Actor has a valid certificate AND contextually relevant ODRL permissions for the current state.
     - `DENIED`: Actor has a valid certificate, but lacks operational relevance (e.g., wrong port call state or lateral movement attempt). Blocked at the application layer.
-    - `403_REJECT`: Actor presents a forged or tampered certificate. Blocked immediately at the network edge (0.00 ms engine latency).
+    - `403_REJECT`: Actor presents a forged or tampered certificate. Blocked immediately at the network edge.
+    - `NO_CERT`: Actor does not present a certificate. Blocked immediately at the network edge.
 
-### 3. The Performance Benchmark
+### 4. The Performance Benchmark
 
-To prove the success of the architectural redesign (specifically the Singleton connection pooling), two benchmarks are provided.
-
-```bash
-python -m tests.benchmarkLegacyTest
-```
-
-Measures the raw execution speed of the unauthenticated SPARQL reasoning engine.
+Runs repeated iterations to measure latency across each layer; three benchmarks are provided:
 
 ```bash
-python -m tests.benchmarkPipelineTest
+python -m tests.benchmarkOntology
 ```
 
-Measures the end-to-end latency, including disk I/O, X.509 parsing, string extraction, dictionary mapping, and SPARQL reasoning.
+Measures the execution speed of constructing and executing SPARQL `ASK` queries against Fuseki.
+
+```bash
+python -m tests.benchmarkCrypto
+```
+
+Measures the execution speed of X.509 certificate verification, MRN extraction, and `IDENTITY_MAPPER` resolution.
+
+```bash
+python -m tests.benchmarkGateway
+```
+
+Measures the execution speed across the full Zero-Trust gateway pipeline from certificate verification through SPARQL evaluation.
 
 ### 4. Manual Context Injection
 
-Allows you to manually change the operational state of the port call in real-time.
+Allows you to manually change the operational state of the port call in real time.
 
 ```bash
 python -m tests.changeState
